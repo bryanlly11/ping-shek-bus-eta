@@ -4,74 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>巴士預計抵達</title>
-<meta name="description" content="太子道東坪石邨站往將軍澳及觀塘巴士預計抵達時間，一鍵查詢。">
+<meta name="description" content="太子道東坪石邨站往將軍澳及觀塘、觀塘轉車站創紀之城站往西，巴士預計抵達時間一鍵查詢。">
 <style>
-  :root { color-scheme: light dark; --bg:#f4f6f8; --card:#fff; --text:#17202a; --muted:#66727e; --line:#e2e8ee; --accent:#c8102e; --accent2:#0057a8; --chip:#eef4fa; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#10151b; --card:#1a222c; --text:#eef3f7; --muted:#9fb0bf; --line:#2b3744; --chip:#22344a; } }
+  :root { color-scheme: light dark; --bg:#eef1f4; --card:#fff; --text:#141a20; --muted:#5f6b76; --line:#e3e8ec; --green:#0a7a44; --btn:#0a6b45; --kmb:#c8102e; --ctb:#b07d10; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10151b; --card:#1a222c; --text:#eef3f7; --muted:#9fb0bf; --line:#2b3744; --green:#3ecf8e; --btn:#0a7a4c; } }
   * { box-sizing: border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--text); }
-  main { max-width:640px; margin:0 auto; padding:20px 16px 40px; }
-  h1 { font-size:26px; margin:4px 0 4px; }
-  .sub { color:var(--muted); margin:0 0 16px; font-size:15px; }
-  button { width:100%; padding:16px; font-size:19px; font-weight:700; border:0; border-radius:14px; background:var(--accent); color:#fff; cursor:pointer; }
+  main { max-width:640px; margin:0 auto; padding:22px 16px 110px; }
+  h1 { font-size:27px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 6px; font-size:15px; line-height:1.55; }
+  .updated { color:var(--muted); font-size:13px; margin:0 0 4px; min-height:18px; }
+  section { margin-top:26px; }
+  h2 { font-size:21px; margin:0 0 4px; }
+  .gsub { color:var(--muted); margin:0 0 12px; font-size:15px; line-height:1.5; }
+  .card { background:var(--card); border-radius:16px; padding:16px; margin-bottom:12px; }
+  .fastest .label { color:var(--muted); font-size:14px; margin-bottom:4px; }
+  .fastest .row, .route-head { display:flex; align-items:flex-start; gap:14px; }
+  .fastest .froute { font-size:44px; font-weight:800; line-height:1.05; }
+  .fastest .fdest { font-size:18px; color:var(--muted); padding-top:12px; }
+  .fastest .fclock { color:var(--muted); font-size:15px; margin-top:4px; }
+  .big-eta { margin-left:auto; text-align:right; font-size:30px; font-weight:800; white-space:nowrap; }
+  .big-eta.soon { color:var(--green); }
+  .clock { text-align:right; color:var(--muted); font-size:14px; margin-top:2px; white-space:nowrap; }
+  .badge { flex:none; border:2px solid var(--kmb); color:var(--kmb); border-radius:9px; padding:5px 9px; font-size:21px; font-weight:800; line-height:1.15; min-width:62px; text-align:center; }
+  .badge.ctb { border-color:var(--ctb); color:var(--ctb); }
+  .meta { flex:1; min-width:0; padding-top:2px; }
+  .dest { font-size:17px; }
+  .co { color:var(--muted); font-size:14px; margin-top:2px; }
+  .alight { color:var(--muted); font-size:13px; margin-top:3px; }
+  .none { margin-left:auto; color:var(--muted); font-size:16px; padding-top:6px; white-space:nowrap; }
+  .next { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); margin-top:12px; padding-top:11px; font-size:15px; }
+  .next .lbl { color:var(--muted); }
+  .next .val { text-align:right; }
+  .next .val b { font-size:16px; }
+  .note { color:var(--muted); font-size:14px; line-height:1.55; margin-top:12px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; padding:10px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(transparent, var(--bg) 35%); }
+  .bar-inner { max-width:608px; margin:0 auto; }
+  button { width:100%; padding:17px; font-size:20px; font-weight:700; border:0; border-radius:15px; background:var(--btn); color:#fff; cursor:pointer; }
   button:disabled { opacity:.55; }
-  .updated { text-align:center; color:var(--muted); font-size:13px; margin:10px 0 4px; min-height:18px; }
-  section { margin-top:22px; }
-  h2 { font-size:19px; margin:0 0 8px; }
-  .fastest { background:var(--card); border:1px solid var(--line); border-left:6px solid var(--accent); border-radius:14px; padding:14px 16px; margin-bottom:10px; font-size:17px; }
-  .fastest b { font-size:24px; }
-  ul { list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-  li { display:flex; gap:12px; align-items:center; padding:13px 16px; border-top:1px solid var(--line); }
-  li:first-child { border-top:0; }
-  .route { font-size:22px; font-weight:800; min-width:64px; }
-  .meta { flex:1; min-width:0; }
-  .dest { font-size:15px; }
-  .note { color:var(--muted); font-size:13px; margin-top:2px; }
-  .badge { display:inline-block; background:var(--chip); color:var(--accent2); border-radius:999px; padding:1px 8px; font-size:12px; font-weight:700; margin-left:6px; vertical-align:1px; }
-  @media (prefers-color-scheme: dark) { .badge { color:#8fc3f2; } }
-  .eta { text-align:right; font-size:15px; white-space:nowrap; }
-  .eta .first { font-size:20px; font-weight:800; }
-  .eta .rest { color:var(--muted); font-size:13px; }
-  .none { color:var(--muted); }
-  footer { color:var(--muted); font-size:13px; margin-top:26px; line-height:1.7; }
+  footer { color:var(--muted); font-size:13px; margin-top:28px; line-height:1.7; }
 </style>
 </head>
 <body>
 <main>
   <h1>巴士預計抵達</h1>
-  <p class="sub">太子道東坪石邨站往將軍澳／觀塘 · 觀塘轉車站創紀之城站往西</p>
-  <button id="refresh" type="button">即刻查詢</button>
+  <p class="sub">太子道東坪石邨站第一組將軍澳組、第二組觀塘組，加觀塘轉車站 - 創紀之城站第三組往西組，一撳查晒三組。</p>
   <p class="updated" id="updated"></p>
   <div id="groups"></div>
   <footer>
     <p>資料來源：九巴及城巴開放數據（data.gov.hk）。預計抵達時間只供參考，以巴士公司即時資料為準。</p>
-    <p>E28 只限星期一至五繁忙時間（東涌翔東邨 07:20、07:35、07:50、17:15、17:35 開出），星期六、日及公眾假期冇車。</p>
   </footer>
 </main>
+<div class="bar"><div class="bar-inner"><button id="refresh" type="button">即刻查詢</button></div></div>
 <script>
 const KMB_STOP_A = "100E6F60BAC1BDEB"; // 坪石邨（觀塘組多數路線）
 const KMB_STOP_B = "75957EA713E84A37"; // 坪石邨（297、296C、93K）
 const CTB_STOP = "001503";            // 坪石邨，太子道東（城巴）
 
 const GROUPS = [
-  { name: "將軍澳組", sub: "太子道東坪石邨站上車", routes: [
+  { name: "第一組 · 將軍澳組", sub: "太子道東坪石邨站，往將軍澳方向：297、296C、793、E28", routes: [
     { route:"297",  co:"KMB", stop:KMB_STOP_B, dir:"I", dest:"寶林" },
     { route:"296C", co:"KMB", stop:KMB_STOP_B, dir:"I", dest:"尚德" },
     { route:"793",  co:"CTB", stop:CTB_STOP,   dir:"I", dest:"將軍澳工業邨" },
-    { route:"E28",  co:"CTB", stop:CTB_STOP,   dir:"O", dest:"將軍澳工業邨", note:"只限星期一至五繁忙時間" },
+    { route:"E28",  co:"CTB", stop:CTB_STOP,   dir:"O", dest:"將軍澳工業邨", note:"只限星期一至五繁忙時間（東涌翔東邨開 07:20／07:35／07:50／17:15／17:35），星期六、日及公眾假期冇車" },
   ]},
-  { name: "觀塘組", sub: "太子道東坪石邨站上車", routes: [
-    { route:"1A",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"中秀茂坪",     alight:"創紀之城落車" },
-    { route:"11B", co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"觀塘（翠屏道）", alight:"創紀之城落車" },
-    { route:"11D", co:"KMB", stop:KMB_STOP_A, dir:"O", dest:"觀塘碼頭",     alight:"創紀之城落車" },
-    { route:"14",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"鯉魚門邨",     alight:"創紀之城落車" },
-    { route:"15",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"平田",         alight:"創紀之城落車" },
-    { route:"16",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"藍田（廣田邨）", alight:"創紀之城落車" },
-    { route:"17",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"觀塘（裕民坊）", alight:"創紀之城落車" },
-    { route:"93K", co:"KMB", stop:KMB_STOP_B, dir:"I", dest:"翠林",         alight:"牛頭角站落車" },
-    { route:"101", co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"觀塘（裕民坊）", alight:"牛頭角站落車" },
+  { name: "第二組 · 觀塘組", sub: "太子道東坪石邨站，往觀塘方向：1A、11B、11D、14、15、16、17、93K、101，全部經牛頭角站", routes: [
+    { route:"1A",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"中秀茂坪",     alight:"經牛頭角站 · 創紀之城落車" },
+    { route:"11B", co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"觀塘（翠屏道）", alight:"經牛頭角站 · 創紀之城落車" },
+    { route:"11D", co:"KMB", stop:KMB_STOP_A, dir:"O", dest:"觀塘碼頭",     alight:"經牛頭角站 · 創紀之城落車" },
+    { route:"14",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"鯉魚門邨",     alight:"經牛頭角站 · 創紀之城落車" },
+    { route:"15",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"平田",         alight:"經牛頭角站 · 創紀之城落車" },
+    { route:"16",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"藍田（廣田邨）", alight:"經牛頭角站 · 創紀之城落車" },
+    { route:"17",  co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"觀塘（裕民坊）", alight:"經牛頭角站 · 創紀之城落車" },
+    { route:"93K", co:"KMB", stop:KMB_STOP_B, dir:"I", dest:"翠林",         alight:"經牛頭角站 · 牛頭角站落車" },
+    { route:"101", co:"KMB", stop:KMB_STOP_A, dir:"I", dest:"觀塘（裕民坊）", alight:"經牛頭角站 · 牛頭角站落車" },
   ]},
-  { name: "創紀之城西行組", sub: "觀塘轉車站 - 創紀之城站上車，往西方向", routes: [
+  { name: "第三組 · 創紀之城往西組", sub: "觀塘轉車站 - 創紀之城站，往西方向：3D、11B、11C、11D、14、15、16、17、277E", routes: [
     { route:"3D",   co:"KMB", stop:"20B34B5CA0E66973", dir:"I", dest:"慈雲山", services:[1,2] },
     { route:"11B",  co:"KMB", stop:"B9560CB9F6044374", dir:"O", dest:"九龍城碼頭" },
     { route:"11C",  co:"KMB", stop:"B9560CB9F6044374", dir:"I", dest:"竹園邨" },
@@ -115,9 +123,13 @@ async function fetchRoute(r) {
 function fmtClock(d) {
   return d.toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit", hour12: false });
 }
+function mins(d) { return Math.round((d.getTime() - Date.now()) / 60000); }
 function fmtMins(d) {
-  const m = Math.round((d.getTime() - Date.now()) / 60000);
+  const m = mins(d);
   return m <= 0 ? "即將到站" : `${m} 分鐘`;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
 
 function render(results) {
@@ -126,48 +138,52 @@ function render(results) {
   GROUPS.forEach((g, gi) => {
     const rows = results[gi];
     const section = document.createElement("section");
-    const h = document.createElement("h2");
-    h.textContent = g.name;
-    section.appendChild(h);
-    if (g.sub) {
-      const s = document.createElement("p");
-      s.className = "sub";
-      s.style.margin = "0 0 8px";
-      s.textContent = g.sub;
-      section.appendChild(s);
-    }
+    section.innerHTML = `<h2>${esc(g.name)}</h2><p class="gsub">${esc(g.sub)}</p>`;
 
     let fastest = null;
     rows.forEach(r => {
       if (r.etas.length && (!fastest || r.etas[0].time < fastest.etas[0].time)) fastest = r;
     });
     const f = document.createElement("div");
-    f.className = "fastest";
-    f.innerHTML = fastest
-      ? `最快：<b>${fastest.route}</b> 往${fastest.dest} · ${fmtMins(fastest.etas[0].time)}（${fmtClock(fastest.etas[0].time)}）`
-      : "暫時冇預計到站時間（可能未開車或尾班已過）";
+    f.className = "card fastest";
+    if (fastest) {
+      const e = fastest.etas[0];
+      const dest = e.dest && fastest.services ? e.dest : fastest.dest;
+      f.innerHTML = `<div class="label">呢組最快到站</div>
+        <div class="row"><div><span class="froute">${esc(fastest.route)}</span>
+        <span class="fdest">往${esc(dest)}</span>
+        <div class="fclock">${fmtClock(e.time)} 到站</div></div>
+        <div class="big-eta${mins(e.time) <= 3 ? " soon" : ""}">${fmtMins(e.time)}</div></div>`;
+    } else {
+      f.innerHTML = `<div class="label">呢組最快到站</div><div class="fdest">暫時冇預計到站時間（可能未開車或尾班已過）</div>`;
+    }
     section.appendChild(f);
 
-    const ul = document.createElement("ul");
     rows.forEach(r => {
-      const li = document.createElement("li");
-      const badge = r.alight ? `<span class="badge">經牛頭角站 · ${r.alight}</span>` : "";
-      const note = r.note ? `<div class="note">${r.note}</div>` : "";
-      let etaHtml;
-      if (r.error) etaHtml = `<span class="none">查詢失敗</span>`;
-      else if (!r.etas.length) etaHtml = `<span class="none">暫無班次</span>`;
-      else {
-        const [first, ...rest] = r.etas;
-        etaHtml = `<div class="first">${fmtMins(first.time)}</div>` +
-          `<div class="rest">${fmtClock(first.time)}${rest.length ? " · 之後 " + rest.map(e => fmtClock(e.time)).join("、") : ""}</div>` +
-          (first.rmk ? `<div class="rest">${first.rmk}</div>` : "");
-      }
-      li.innerHTML = `<div class="route">${r.route}</div>
-        <div class="meta"><div class="dest">往${r.dest}${badge}</div>${note}</div>
-        <div class="eta">${etaHtml}</div>`;
-      ul.appendChild(li);
+      const card = document.createElement("div");
+      card.className = "card";
+      const coName = r.co === "KMB" ? "九巴" : "城巴";
+      const first = r.etas[0];
+      const dest = first && first.dest && r.services ? first.dest : r.dest;
+      let right;
+      if (r.error) right = `<div class="none">查詢失敗</div>`;
+      else if (!first) right = `<div class="none">現時冇車</div>`;
+      else right = `<div><div class="big-eta${mins(first.time) <= 3 ? " soon" : ""}">${fmtMins(first.time)}</div>
+        <div class="clock">${fmtClock(first.time)} 到站${first.rmk ? " · " + esc(first.rmk) : ""}</div></div>`;
+      let html = `<div class="route-head">
+        <div class="badge${r.co === "CTB" ? " ctb" : ""}">${esc(r.route)}</div>
+        <div class="meta"><div class="dest">往${esc(dest)}</div><div class="co">${coName}</div>
+        ${r.alight ? `<div class="alight">${esc(r.alight)}</div>` : ""}</div>
+        ${right}</div>`;
+      r.etas.slice(1).forEach(e => {
+        const d = e.dest && r.services ? ` · 往${esc(e.dest)}` : "";
+        html += `<div class="next"><span class="lbl">下一班</span>
+          <span class="val"><b>${mins(e.time) <= 0 ? "即將到站" : mins(e.time) + " 分鐘"}</b> · ${fmtClock(e.time)}${e.rmk ? " · " + esc(e.rmk) : ""}${d}</span></div>`;
+      });
+      if (r.note) html += `<div class="note">${esc(r.note)}</div>`;
+      card.innerHTML = html;
+      section.appendChild(card);
     });
-    section.appendChild(ul);
     wrap.appendChild(section);
   });
 }
